@@ -3,13 +3,15 @@
 namespace App\Exports;
 
 use App\Models\BillingPeriod;
+use Illuminate\Support\Enumerable;
+use Maatwebsite\Excel\Concerns\Export;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 
-class BillingPeriodExport implements WithMultipleSheets
+class BillingPeriodExport implements Export, WithMultipleSheets
 {
     protected $billingPeriod;
 
@@ -37,7 +39,7 @@ class BillingPeriodSummarySheet implements FromCollection, WithHeadings, WithTit
         $this->billingPeriod = $billingPeriod;
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         return collect([
             [
@@ -73,7 +75,7 @@ class TeachingSessionsSheet implements FromCollection, WithHeadings, WithTitle
         $this->billingPeriod = $billingPeriod;
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         return $this->billingPeriod->teachingSessions->map(function ($session) {
             return [
@@ -108,7 +110,7 @@ class ExpensesSheet implements FromCollection, WithHeadings, WithTitle
         $this->billingPeriod = $billingPeriod;
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         return $this->billingPeriod->expenses->map(function ($expense) {
             return [
